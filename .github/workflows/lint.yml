@@ -1,6 +1,9 @@
 name: Lint Code (Golint)
 
-on: pull_request
+on:
+  push:
+    branches: [master]
+  pull_request:
 
 permissions:
   contents: read

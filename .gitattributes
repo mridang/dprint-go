@@ -3,3 +3,8 @@
 #
 # These are explicitly windows files and should use crlf
 *.bat           text eol=crlf
+
+.env clean=keep
+.claude clean=keep
+.idea clean=keep
+.wrangler clean=keep

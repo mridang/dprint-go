@@ -240,3 +240,5 @@ func (Tffmt) SetFilePath() { panic(0) }
 
 // SetOverrideConfig is exported as set_override_config.
 func (Tffmt) SetOverrideConfig() { panic(0) }
+
+// ci proof control comment

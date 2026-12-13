@@ -1,4 +1,4 @@
-.PHONY: default build build-gofmt build-shfmt build-tffmt build-cuefmt build-protofmt test test-gofmt test-shfmt test-tffmt test-cuefmt test-protofmt lint format format-check clean clean-coverage
+.PHONY: default build build-gofmt build-shfmt build-tffmt build-cuefmt build-protofmt test test-gofmt test-shfmt test-tffmt test-cuefmt test-protofmt lint format format-check docs clean clean-coverage
 
 export GO111MODULE=on
 
@@ -65,6 +65,9 @@ format:
 format-check:
 	dprint check --config dprint.json --config-discovery=false
 	test -z "$$(gofmt -s -l .)"
+
+docs:
+	go run github.com/johnstarich/go/gopages@v0.1.29 -out build/docs
 
 clean-coverage:
 	rm -rf .out

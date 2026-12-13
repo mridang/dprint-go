@@ -14,6 +14,7 @@ import (
 	"mvdan.cc/sh/v3/syntax"
 
 	"github.com/mridang/dprint-go/internal/dprint"
+	"github.com/mridang/dprint-go/settings"
 )
 
 // bashName is both the Bash file extension and the name of the Bash language dialect.
@@ -141,18 +142,8 @@ func get_config_file_matching(_ uint32) uint32 { //nolint:staticcheck // require
 	return putShared(data)
 }
 
-// Config maps a subset of shfmt options. Defaults aim to match shfmt defaults.
-// Extend as needed.
-type Config struct {
-	Indent           int    `json:"indent"`           // spaces (0 means shfmt default=0 -> tabs)
-	BinaryNextLine   bool   `json:"binaryNextLine"`   // place binary ops at line start
-	SpaceRedirects   bool   `json:"spaceRedirects"`   // space before redirects
-	KeepPadding      bool   `json:"keepPadding"`      // keep alignment spaces
-	FunctionNextLine bool   `json:"functionNextLine"` // place function body on next line
-	SwitchCaseIndent bool   `json:"switchCaseIndent"` // indent switch cases
-	KeepComments     bool   `json:"keepComments"`     // preserve comments
-	Language         string `json:"language"`         // "auto" (default), "posix", "bash", "mksh"
-}
+// Config is the shfmt plugin configuration, defined in the public settings package.
+type Config = settings.Shfmt
 
 func defaultConfig() Config {
 	return Config{

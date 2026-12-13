@@ -148,7 +148,7 @@ type Config = settings.Shfmt
 func defaultConfig() Config {
 	return Config{
 		Indent:           0,
-		BinaryNextLine:   false,
+		OperatorNextLine: false,
 		SpaceRedirects:   false,
 		KeepPadding:      false,
 		FunctionNextLine: false,
@@ -282,7 +282,7 @@ func printerOptions(cfg Config) []syntax.PrinterOption {
 	if cfg.Indent > 0 {
 		opts = append(opts, syntax.Indent(uint(cfg.Indent)))
 	}
-	if cfg.BinaryNextLine {
+	if cfg.OperatorNextLine {
 		opts = append(opts, syntax.BinaryNextLine(true))
 	}
 	if cfg.SpaceRedirects {

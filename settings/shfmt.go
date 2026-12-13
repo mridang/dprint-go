@@ -7,8 +7,8 @@ package settings
 type Shfmt struct {
 	// Indent is the number of spaces to indent with. Zero means tabs, as shfmt does by default.
 	Indent int `json:"indent"`
-	// BinaryNextLine places binary operators at the start of a line.
-	BinaryNextLine bool `json:"binaryNextLine"`
+	// OperatorNextLine places binary operators at the start of a line.
+	OperatorNextLine bool `json:"operatorNextLine"`
 	// SpaceRedirects puts a space before redirect operators.
 	SpaceRedirects bool `json:"spaceRedirects"`
 	// KeepPadding keeps alignment spaces.

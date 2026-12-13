@@ -66,6 +66,9 @@ format-check:
 	dprint check --config dprint.json --config-discovery=false
 	test -z "$$(gofmt -s -l .)"
 
+docs:
+	go run github.com/johnstarich/go/gopages@v0.1.29 -out build/docs
+
 clean-coverage:
 	rm -rf .out
 

@@ -34,9 +34,6 @@ func (Cuefmt) Format(_ uint32) uint32 { panic(0) }
 // GetFormattedText is exported as get_formatted_text.
 func (Cuefmt) GetFormattedText() uint32 { panic(0) }
 
-// GetErrorText is exported as get_error_text.
-func (Cuefmt) GetErrorText() uint32 { panic(0) }
-
 // ReleaseConfig is exported as release_config.
 func (Cuefmt) ReleaseConfig(_ uint32) { panic(0) }
 

@@ -209,14 +209,6 @@ func get_formatted_text() uint32 { //nolint:staticcheck // required for wasm exp
 	return activeSize
 }
 
-//go:wasmexport get_error_text
-//go:noinline
-//goland:noinspection GoSnakeCaseUsage,GoUnusedFunction
-func get_error_text() uint32 { //nolint:staticcheck // required for wasm export name.
-	ensureInit()
-	return activeSize
-}
-
 // The main is the entry point for the WASM module.
 func main() {
 	ensureInit()

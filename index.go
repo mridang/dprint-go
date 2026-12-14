@@ -29,7 +29,7 @@ func (Cuefmt) RegisterConfig(_ uint32) { panic(0) }
 func (Cuefmt) GetResolvedConfig(_ uint32) uint32 { panic(0) }
 
 // Format is exported as format.
-func (Cuefmt) Format(_ uint32) uint32 { panic(0) }
+func (Cuefmt) Format(_ uint32) uint32 { panic("not callable") }
 
 // GetFormattedText is exported as get_formatted_text.
 func (Cuefmt) GetFormattedText() uint32 { panic(0) }
@@ -71,7 +71,7 @@ func (Gofmt) GetLicenseText() uint32 { panic(0) }
 func (Gofmt) GetConfigFileMatching(_ uint32) uint32 { panic(0) }
 
 // Format is exported as format.
-func (Gofmt) Format(_ uint32) uint32 { panic(0) }
+func (Gofmt) Format(size uint32) uint32 { panic(0) }
 
 // GetFormattedText is exported as get_formatted_text.
 func (Gofmt) GetFormattedText() uint32 { panic(0) }
@@ -108,9 +108,6 @@ func (Protofmt) ClearSharedBytes(_ uint32) uint32 { panic(0) }
 
 // DprintPluginVersion4 is exported as dprint_plugin_version_4.
 func (Protofmt) DprintPluginVersion4() uint32 { panic(0) }
-
-// GetPluginInfo is exported as get_plugin_info.
-func (Protofmt) GetPluginInfo() uint32 { panic(0) }
 
 // GetLicenseText is exported as get_license_text.
 func (Protofmt) GetLicenseText() uint32 { panic(0) }
@@ -193,7 +190,7 @@ func (Shfmt) SetFilePath() { panic(0) }
 // SetOverrideConfig is exported as set_override_config.
 func (Shfmt) SetOverrideConfig() { panic(0) }
 
-// Tffmt is the tffmt plugin.
+// Tffmt formats Terraform files.
 type Tffmt struct{}
 
 // GetSharedBytesPtr is exported as get_shared_bytes_ptr.
@@ -240,3 +237,9 @@ func (Tffmt) SetFilePath() { panic(0) }
 
 // SetOverrideConfig is exported as set_override_config.
 func (Tffmt) SetOverrideConfig() { panic(0) }
+
+// GetPluginInfo is exported as get_plugin_info.
+func (Protofmt) GetPluginInfo() uint32 { panic(0) }
+
+// Ping is new.
+func (Tffmt) Ping() uint32 { panic(0) }

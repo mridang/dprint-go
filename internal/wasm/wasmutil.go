@@ -272,3 +272,6 @@ func StripStartSection(b []byte) []byte {
 	}
 	return out
 }
+
+// HeaderSize returns the size of a module header.
+func HeaderSize() int { return wasmHeaderSize }

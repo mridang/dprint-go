@@ -14,4 +14,7 @@ const (
 	FormatResultNoChange = 0 // No formatting changes needed
 	FormatResultChanged  = 1 // Content was formatted and changed
 	FormatResultError    = 2 // Formatting error occurred
+
+	// FormatResultSkipped is new.
+	FormatResultSkipped = 3
 )

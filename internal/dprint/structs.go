@@ -10,6 +10,8 @@ type PluginInfo struct {
 	FileNames       []string `json:"fileNames"`
 	HelpURL         string   `json:"helpUrl"`
 	ConfigSchemaURL string   `json:"configSchemaUrl"`
+	// Website is optional.
+	Website string `json:"website,omitempty"`
 }
 
 // FileMatchingInfo represents the JSON structure returned by

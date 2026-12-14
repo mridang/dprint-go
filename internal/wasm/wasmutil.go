@@ -242,7 +242,7 @@ func readName(b []byte) (string, int) {
 
 // StripStartSection removes the start section (id 8) if present.
 // This is needed for wasmer-go, which doesn't support it.
-func StripStartSection(b []byte) []byte {
+func StripStartSection(b []byte, _ bool) []byte {
 	if len(b) < wasmHeaderSize {
 		return b
 	}

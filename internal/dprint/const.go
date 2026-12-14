@@ -1,11 +1,11 @@
 package dprint
 
-const SupportedFiles = `{"fileExtensions":[],"fileNames":[]}`
+const supportedFiles = `{"fileExtensions":[],"fileNames":[]}`
 
 // Constants for the dprint WASM ABI.
 const (
 	// PluginSchemaVersion Schema version supported by this plugin.
-	PluginSchemaVersion = 4
+	PluginSchemaVersion = 5
 
 	// SharedBufferSize Shared buffer size (1MB) for communication between host and plugin.
 	SharedBufferSize = 1 << 20
@@ -13,5 +13,5 @@ const (
 	// FormatResultNoChange Format return values as defined by dprint WASM ABI.
 	FormatResultNoChange = 0 // No formatting changes needed
 	FormatResultChanged  = 1 // Content was formatted and changed
-	FormatResultError    = 2 // Formatting error occurred
+	FormatResultFailed   = 2 // Formatting error occurred
 )

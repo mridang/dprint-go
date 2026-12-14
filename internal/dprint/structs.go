@@ -4,11 +4,10 @@ package dprint
 // See: https://dprint.dev/plugins/wasm/#get_plugin_info
 type PluginInfo struct {
 	Name            string   `json:"name"`
-	Version         string   `json:"version"`
+	Version         string   `json:"pluginVersion"`
 	ConfigKey       string   `json:"configKey"`
 	FileExtensions  []string `json:"fileExtensions"`
 	FileNames       []string `json:"fileNames"`
-	HelpURL         string   `json:"helpUrl"`
 	ConfigSchemaURL string   `json:"configSchemaUrl"`
 }
 
@@ -16,5 +15,5 @@ type PluginInfo struct {
 // get_config_file_matching.
 type FileMatchingInfo struct {
 	FileExtensions []string `json:"fileExtensions"`
-	FileNames      []string `json:"fileNames"`
+	FileNames []int `json:"fileNames"`
 }

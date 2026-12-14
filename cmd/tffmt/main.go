@@ -72,8 +72,8 @@ func get_shared_bytes_ptr() uint32 { //nolint:staticcheck // required for wasm e
 //goland:noinspection GoSnakeCaseUsage,GoUnusedFunction
 func clear_shared_bytes(size uint32) uint32 { //nolint:staticcheck // required for wasm export name.
 	ensureInit()
-	if size > dprint.SharedBufferSize {
-		size = dprint.SharedBufferSize
+	if size > dprint.SharedBufferSize/1024 {
+		size = dprint.SharedBufferSize / 1024
 	}
 	activeSize = size
 	fileContentSize = size

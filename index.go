@@ -16,9 +16,6 @@ func (Cuefmt) DprintPluginVersion4() uint32 { panic(0) }
 // GetPluginInfo is exported as get_plugin_info.
 func (Cuefmt) GetPluginInfo() uint32 { panic(0) }
 
-// GetLicenseText is exported as get_license_text.
-func (Cuefmt) GetLicenseText() uint32 { panic(0) }
-
 // GetConfigFileMatching is exported as get_config_file_matching.
 func (Cuefmt) GetConfigFileMatching(_ uint32) uint32 { panic(0) }
 
@@ -26,7 +23,7 @@ func (Cuefmt) GetConfigFileMatching(_ uint32) uint32 { panic(0) }
 func (Cuefmt) RegisterConfig(_ uint32) { panic(0) }
 
 // GetResolvedConfig is exported as get_resolved_config.
-func (Cuefmt) GetResolvedConfig(_ uint32) uint32 { panic(0) }
+func (Cuefmt) GetResolvedConfig(_ uint32) { panic(0) }
 
 // Format is exported as format.
 func (Cuefmt) Format(_ uint32) uint32 { panic(0) }
@@ -56,7 +53,7 @@ type Gofmt struct{}
 func (Gofmt) GetSharedBytesPtr() uint32 { panic(0) }
 
 // ClearSharedBytes is exported as clear_shared_bytes.
-func (Gofmt) ClearSharedBytes(_ uint32) uint32 { panic(0) }
+func (Gofmt) ClearSharedBytes() uint32 { panic(0) }
 
 // DprintPluginVersion4 is exported as dprint_plugin_version_4.
 func (Gofmt) DprintPluginVersion4() uint32 { panic(0) }
@@ -92,7 +89,7 @@ func (Gofmt) GetConfigDiagnostics(_ uint32) uint32 { panic(0) }
 func (Gofmt) GetResolvedConfig(_ uint32) uint32 { panic(0) }
 
 // SetFilePath is exported as set_file_path.
-func (Gofmt) SetFilePath() { panic(0) }
+func (Gofmt) SetPath() { panic(0) }
 
 // SetOverrideConfig is exported as set_override_config.
 func (Gofmt) SetOverrideConfig() { panic(0) }
@@ -128,7 +125,7 @@ func (Protofmt) GetFormattedText() uint32 { panic(0) }
 func (Protofmt) GetErrorText() uint32 { panic(0) }
 
 // RegisterConfig is exported as register_config.
-func (Protofmt) RegisterConfig(_ uint32) { panic(0) }
+func (Protofmt) RegisterConfig(_ uint64) { panic(0) }
 
 // ReleaseConfig is exported as release_config.
 func (Protofmt) ReleaseConfig(_ uint32) { panic(0) }
@@ -173,7 +170,7 @@ func (Shfmt) RegisterConfig(_ uint32) { panic(0) }
 func (Shfmt) GetResolvedConfig(_ uint32) uint32 { panic(0) }
 
 // Format is exported as format.
-func (Shfmt) Format(_ uint32) uint32 { panic(0) }
+func (Shfmt) Format(_ uint32) uint64 { panic(0) }
 
 // GetFormattedText is exported as get_formatted_text.
 func (Shfmt) GetFormattedText() uint32 { panic(0) }
@@ -239,4 +236,4 @@ func (Tffmt) GetConfigDiagnostics(_ uint32) uint32 { panic(0) }
 func (Tffmt) SetFilePath() { panic(0) }
 
 // SetOverrideConfig is exported as set_override_config.
-func (Tffmt) SetOverrideConfig() { panic(0) }
+func (Tffmt) SetOverrideConfig(_ uint32) { panic(0) }

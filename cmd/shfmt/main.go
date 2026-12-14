@@ -116,7 +116,7 @@ func get_plugin_info() uint32 { //nolint:staticcheck // required for wasm export
 	return putShared(jsonData)
 }
 
-//go:wasmexport get_license_text
+//go:wasmexport get_licence_text
 //go:noinline
 //goland:noinspection GoSnakeCaseUsage,GoUnusedFunction
 func get_license_text() uint32 { //nolint:staticcheck // required for wasm export name.

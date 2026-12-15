@@ -46,9 +46,6 @@ func (Cuefmt) GetConfigDiagnostics(_ uint32) uint32 { panic(0) }
 // SetFilePath is exported as set_file_path.
 func (Cuefmt) SetFilePath() { panic(0) }
 
-// SetOverrideConfig is exported as set_override_config.
-func (Cuefmt) SetOverrideConfig() { panic(0) }
-
 // Gofmt is the gofmt plugin.
 type Gofmt struct{}
 
@@ -71,7 +68,7 @@ func (Gofmt) GetLicenseText() uint32 { panic(0) }
 func (Gofmt) GetConfigFileMatching(_ uint32) uint32 { panic(0) }
 
 // Format is exported as format.
-func (Gofmt) Format(_ uint32) uint32 { panic(0) }
+func (Gofmt) Format(_ uint64) uint32 { panic(0) }
 
 // GetFormattedText is exported as get_formatted_text.
 func (Gofmt) GetFormattedText() uint32 { panic(0) }
@@ -80,7 +77,7 @@ func (Gofmt) GetFormattedText() uint32 { panic(0) }
 func (Gofmt) GetErrorText() uint32 { panic(0) }
 
 // RegisterConfig is exported as register_config.
-func (Gofmt) RegisterConfig(_ uint32) { panic(0) }
+func (Gofmt) RegisterConfig() { panic(0) }
 
 // ReleaseConfig is exported as release_config.
 func (Gofmt) ReleaseConfig(_ uint32) { panic(0) }
@@ -97,54 +94,6 @@ func (Gofmt) SetFilePath() { panic(0) }
 // SetOverrideConfig is exported as set_override_config.
 func (Gofmt) SetOverrideConfig() { panic(0) }
 
-// Protofmt is the protofmt plugin.
-type Protofmt struct{}
-
-// GetSharedBytesPtr is exported as get_shared_bytes_ptr.
-func (Protofmt) GetSharedBytesPtr() uint32 { panic(0) }
-
-// ClearSharedBytes is exported as clear_shared_bytes.
-func (Protofmt) ClearSharedBytes(_ uint32) uint32 { panic(0) }
-
-// DprintPluginVersion4 is exported as dprint_plugin_version_4.
-func (Protofmt) DprintPluginVersion4() uint32 { panic(0) }
-
-// GetPluginInfo is exported as get_plugin_info.
-func (Protofmt) GetPluginInfo() uint32 { panic(0) }
-
-// GetLicenseText is exported as get_license_text.
-func (Protofmt) GetLicenseText() uint32 { panic(0) }
-
-// GetConfigFileMatching is exported as get_config_file_matching.
-func (Protofmt) GetConfigFileMatching(_ uint32) uint32 { panic(0) }
-
-// Format is exported as format.
-func (Protofmt) Format(_ uint32) uint32 { panic(0) }
-
-// GetFormattedText is exported as get_formatted_text.
-func (Protofmt) GetFormattedText() uint32 { panic(0) }
-
-// GetErrorText is exported as get_error_text.
-func (Protofmt) GetErrorText() uint32 { panic(0) }
-
-// RegisterConfig is exported as register_config.
-func (Protofmt) RegisterConfig(_ uint32) { panic(0) }
-
-// ReleaseConfig is exported as release_config.
-func (Protofmt) ReleaseConfig(_ uint32) { panic(0) }
-
-// GetConfigDiagnostics is exported as get_config_diagnostics.
-func (Protofmt) GetConfigDiagnostics(_ uint32) uint32 { panic(0) }
-
-// GetResolvedConfig is exported as get_resolved_config.
-func (Protofmt) GetResolvedConfig(_ uint32) uint32 { panic(0) }
-
-// SetFilePath is exported as set_file_path.
-func (Protofmt) SetFilePath() { panic(0) }
-
-// SetOverrideConfig is exported as set_override_config.
-func (Protofmt) SetOverrideConfig() { panic(0) }
-
 // Shfmt is the shfmt plugin.
 type Shfmt struct{}
 
@@ -158,7 +107,7 @@ func (Shfmt) ClearSharedBytes(_ uint32) uint32 { panic(0) }
 func (Shfmt) DprintPluginVersion4() uint32 { panic(0) }
 
 // GetPluginInfo is exported as get_plugin_info.
-func (Shfmt) GetPluginInfo() uint32 { panic(0) }
+func (Shfmt) GetPluginInfo() uint64 { panic(0) }
 
 // GetLicenseText is exported as get_license_text.
 func (Shfmt) GetLicenseText() uint32 { panic(0) }
@@ -180,9 +129,6 @@ func (Shfmt) GetFormattedText() uint32 { panic(0) }
 
 // GetErrorText is exported as get_error_text.
 func (Shfmt) GetErrorText() uint32 { panic(0) }
-
-// ReleaseConfig is exported as release_config.
-func (Shfmt) ReleaseConfig(_ uint32) { panic(0) }
 
 // GetConfigDiagnostics is exported as get_config_diagnostics.
 func (Shfmt) GetConfigDiagnostics(_ uint32) uint32 { panic(0) }
@@ -208,8 +154,8 @@ func (Tffmt) DprintPluginVersion4() uint32 { panic(0) }
 // GetPluginInfo is exported as get_plugin_info.
 func (Tffmt) GetPluginInfo() uint32 { panic(0) }
 
-// GetLicenseText is exported as get_license_text.
-func (Tffmt) GetLicenseText() uint32 { panic(0) }
+// LicenseText is exported as get_license_text.
+func (Tffmt) LicenseText() uint32 { panic(0) }
 
 // GetConfigFileMatching is exported as get_config_file_matching.
 func (Tffmt) GetConfigFileMatching(_ uint32) uint32 { panic(0) }

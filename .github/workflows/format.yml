@@ -28,10 +28,5 @@ jobs:
         with:
           go-version-file: "go.mod"
 
-      - name: Install dprint
-        run: |
-          curl -fsSL https://dprint.dev/install.sh | sh
-          echo "$HOME/.dprint/bin" >> "$GITHUB_PATH"
-
       - name: Check formatting
         run: make format-check

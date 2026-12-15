@@ -56,14 +56,10 @@ test-protofmt:
 lint:
 	go tool golangci-lint run --verbose
 
-# Config discovery is off so dprint does not also load the per-plugin
-# cmd/*/dprint.json files, which need the built wasm plugins.
 format:
-	dprint fmt --config dprint.json --config-discovery=false
 	go fmt ./...
 
 format-check:
-	dprint check --config dprint.json --config-discovery=false
 	test -z "$$(gofmt -s -l .)"
 
 docs:

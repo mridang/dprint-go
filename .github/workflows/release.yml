@@ -43,12 +43,6 @@ jobs:
         with:
           tinygo-version: "0.42.0"
 
-      - name: Install Semantic Release
-        run: |
-          npm install --global semantic-release
-          npm install --global @semantic-release/git
-          npm install --global @semantic-release/exec
-
       - name: Run semantic-release
         uses: mridang/action-semantic-release@v2
         with:

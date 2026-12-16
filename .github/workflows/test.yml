@@ -31,10 +31,17 @@ jobs:
         with:
           go-version-file: "go.mod"
 
+      - name: Cache TinyGo
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/tinygo
+          key: ${{ runner.os }}-${{ runner.arch }}-tinygo-0.42.0
+
       - name: Setup TinyGo
         uses: acifani/setup-tinygo@v2
         with:
           tinygo-version: "0.42.0"
+          install-binaryen: "false"
 
       - name: Test
         run: make test

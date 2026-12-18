@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mridang/dprint-go/releases/latest/download/shfmt.schema.json",
+  "title": "dprint-plugin-shfmt configuration",
+  "type": "object",
+  "properties": {
+    "locked": {
+      "type": "boolean",
+      "description": "Whether the plugin configuration is locked to the version in the plugin URL."
+    },
+    "associations": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "description": "File patterns that this plugin formats in addition to its defaults."
+    },
+    "indent": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "The number of spaces per indentation level. 0 indents with tabs."
+    },
+    "binaryNextLine": {
+      "type": "boolean",
+      "default": false,
+      "description": "Place binary operators at the start of the next line."
+    },
+    "spaceRedirects": {
+      "type": "boolean",
+      "default": false,
+      "description": "Add a space after redirect operators."
+    },
+    "keepPadding": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keep column alignment padding."
+    },
+    "functionNextLine": {
+      "type": "boolean",
+      "default": false,
+      "description": "Place the opening brace of a function on the next line."
+    },
+    "switchCaseIndent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indent the branches of a switch statement."
+    },
+    "keepComments": {
+      "type": "boolean",
+      "default": true,
+      "description": "Keep comments."
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "posix",
+        "bash",
+        "mksh"
+      ],
+      "default": "auto",
+      "description": "The shell dialect to parse."
+    }
+  }
+}

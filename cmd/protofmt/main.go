@@ -100,7 +100,7 @@ func get_plugin_info() uint32 { //nolint:staticcheck // required for wasm export
 		FileExtensions:  []string{protoName},
 		FileNames:       []string{},
 		HelpURL:         "",
-		ConfigSchemaURL: "",
+		ConfigSchemaURL: dprint.SchemaURL("protofmt"),
 	}
 
 	jsonData, err := json.Marshal(info)

@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 
@@ -129,4 +130,45 @@ func formatProto(src []byte) ([]byte, error) {
 	formatter := protofmt.NewFormatter(&buf, "  ")
 	formatter.Format(definition)
 	return buf.Bytes(), nil
+}
+
+func TestAPI_PluginMetadata(t *testing.T) {
+	resetState()
+
+	wantURL := "https://github.com/mridang/dprint-go/releases/latest/download/protofmt.schema.json"
+	info := decodePluginInfo(t, get_plugin_info())
+	if info.ConfigSchemaURL != wantURL {
+		t.Fatalf("config schema URL = %q; want %q", info.ConfigSchemaURL, wantURL)
+	}
+
+	raw, err := os.ReadFile("schema.json")
+	if err != nil {
+		t.Fatalf("read schema.json: %v", err)
+	}
+	var schema struct {
+		ID         string                    `json:"$id"`
+		Properties map[string]map[string]any `json:"properties"`
+	}
+	if err = json.Unmarshal(raw, &schema); err != nil {
+		t.Fatalf("unmarshal schema.json: %v", err)
+	}
+	if schema.ID != wantURL {
+		t.Fatalf("schema $id = %q; want %q", schema.ID, wantURL)
+	}
+	for _, key := range []string{"locked", "associations"} {
+		if _, ok := schema.Properties[key]; !ok {
+			t.Errorf("schema is missing property %q", key)
+		}
+	}
+
+	size := get_license_text()
+	license := string(shared[:size])
+	for _, want := range []string{"Apache License", "TERMS AND CONDITIONS", "github.com/emicklei/proto", "Ernest Micklei"} {
+		if !strings.Contains(license, want) {
+			t.Errorf("license text is missing %q", want)
+		}
+	}
+	if size < 5000 {
+		t.Fatalf("license text is %d bytes; want the full text", size)
+	}
 }

@@ -111,7 +111,7 @@ func get_plugin_info() uint32 { //nolint:staticcheck // required for wasm export
 		FileExtensions:  []string{"go"},
 		FileNames:       []string{},
 		HelpURL:         "",
-		ConfigSchemaURL: "",
+		ConfigSchemaURL: dprint.SchemaURL("gofmt"),
 	}
 
 	jsonData, err := json.Marshal(info)

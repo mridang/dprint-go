@@ -105,7 +105,7 @@ func get_plugin_info() uint32 { //nolint:staticcheck // required for wasm export
 		FileExtensions:  []string{"sh", bashName},
 		FileNames:       []string{},
 		HelpURL:         "",
-		ConfigSchemaURL: "",
+		ConfigSchemaURL: dprint.SchemaURL("shfmt"),
 	}
 
 	jsonData, err := json.Marshal(info)

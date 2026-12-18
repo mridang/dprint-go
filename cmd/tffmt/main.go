@@ -106,7 +106,7 @@ func get_plugin_info() uint32 { //nolint:staticcheck // required for wasm export
 		FileExtensions:  []string{"tf", "tfvars", "tftest.hcl", "tfmock.hcl", "hcl"},
 		FileNames:       []string{},
 		HelpURL:         "",
-		ConfigSchemaURL: "",
+		ConfigSchemaURL: dprint.SchemaURL("tffmt"),
 	}
 
 	jsonData, err := json.Marshal(info)

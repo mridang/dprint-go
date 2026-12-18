@@ -15,3 +15,9 @@ const (
 	FormatResultChanged  = 1 // Content was formatted and changed
 	FormatResultError    = 2 // Formatting error occurred
 )
+
+// SchemaURL returns the URL of the config schema that the release publishes
+// for the named plugin. The URL points at the latest release asset.
+func SchemaURL(plugin string) string {
+	return "https://github.com/mridang/dprint-go/releases/latest/download/" + plugin + ".schema.json"
+}

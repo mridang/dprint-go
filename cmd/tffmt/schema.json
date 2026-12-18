@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mridang/dprint-go/releases/latest/download/tffmt.schema.json",
+  "title": "dprint-plugin-gohcl configuration",
+  "type": "object",
+  "properties": {
+    "locked": {
+      "type": "boolean",
+      "description": "Whether the plugin configuration is locked to the version in the plugin URL."
+    },
+    "associations": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "description": "File patterns that this plugin formats in addition to its defaults."
+    }
+  }
+}

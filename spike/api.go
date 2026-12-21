@@ -7,7 +7,7 @@ type Base struct{}
 // Other is a second type that other types embed.
 type Other struct{}
 
-// Impl is a concrete type.
+// Impl is a concrete type, with a changed doc comment.
 type Impl struct{}
 
 // Reader reads.
@@ -50,7 +50,7 @@ func NonVariadic(xs []int) {}
 func RenameMe() {}
 
 // ParamName only renames its parameter.
-func ParamName(a int) {}
+func ParamName(renamed int) {}
 
 // PtrParam changes from a pointer to a value parameter.
 func PtrParam(p *int) {}
@@ -67,7 +67,8 @@ func FuncToVar() {}
 // WillHide becomes unexported.
 func WillHide() {}
 
-func willExpose() {}
+// WillExpose is now exported.
+func WillExpose() {}
 
 // RemovedStruct is removed.
 type RemovedStruct struct{}
@@ -113,6 +114,8 @@ type Account struct {
 	Hidden int
 	// Keep stays.
 	Keep string
+	// Extra is new.
+	Extra int
 }
 
 // EmbRemoved loses its embedded type.
@@ -141,7 +144,7 @@ func (c *Counter) RemovePtr() {}
 func (c Counter) ValueToPtr() {}
 
 // PtrToValue changes from a pointer to a value receiver.
-func (c *Counter) PtrToValue() {}
+func (c Counter) PtrToValue() {}
 
 // ChangeMethodParam changes its parameter type.
 func (c Counter) ChangeMethodParam(a int) {}
@@ -151,3 +154,23 @@ func (c *Counter) ChangeMethodReturn() int { return 0 }
 
 // MethodVariadic becomes a slice parameter.
 func (c Counter) MethodVariadic(xs ...string) {}
+
+// NewFunc is new.
+func NewFunc() {}
+
+// NewType is new.
+type NewType struct{}
+
+// NewIface is new.
+type NewIface interface {
+	// M is a method.
+	M()
+}
+
+// NewMethod is new.
+func (c Counter) NewMethod() {}
+
+// OldFunc is old.
+//
+// Deprecated: use NewFunc.
+func OldFunc() {}

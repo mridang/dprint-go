@@ -24,9 +24,6 @@ func Narrow[T ~int | ~string](a T) {}
 // Widen adds a type to the type set.
 func Widen[T ~int](a T) {}
 
-// Removed is removed.
-func Removed[T any]() {}
-
 // Box has a type parameter whose constraint changes.
 type Box[T any] struct {
 	// V is the value.

@@ -13,7 +13,7 @@ func RemoveTypeParam[T any, U any](a T, b U) {}
 func AddTypeParam[T any](a T) {}
 
 // Tighten requires a stricter constraint.
-func Tighten[T any](a T) {}
+func Tighten[T comparable](a T) {}
 
 // Loosen requires a looser constraint.
 func Loosen[T comparable](a T) {}
@@ -22,7 +22,7 @@ func Loosen[T comparable](a T) {}
 func Narrow[T ~int | ~string](a T) {}
 
 // Widen adds a type to the type set.
-func Widen[T ~int](a T) {}
+func Widen[T ~int | ~string](a T) {}
 
 // Removed is removed.
 func Removed[T any]() {}

@@ -7,7 +7,7 @@ type Base struct{}
 // Other is a second type that other types embed.
 type Other struct{}
 
-// Impl is a concrete type.
+// Impl is a concrete type, doc changed.
 type Impl struct{}
 
 // Reader reads.
@@ -16,14 +16,11 @@ type Reader interface {
 	Read() string
 }
 
-// RemoveFunc is removed.
-func RemoveFunc() {}
-
 // ChangeParamType changes the type of its parameter.
 func ChangeParamType(a string) {}
 
 // AddParam gains a required parameter.
-func AddParam(a int) {}
+func AddParam(a int, b int) {}
 
 // RemoveParam loses a parameter.
 func RemoveParam(a, b int) {}
@@ -32,7 +29,7 @@ func RemoveParam(a, b int) {}
 func ReorderParams(a int, b string) {}
 
 // ChangeReturn changes its return type.
-func ChangeReturn(a int) int { return a }
+func ChangeReturn(a int) string { return "" }
 
 // AddReturn gains a second result.
 func AddReturn() int { return 0 }
@@ -102,7 +99,7 @@ type Account struct {
 	// Removed is removed.
 	Removed string
 	// Typed changes type.
-	Typed int
+	Typed string
 	// Tagged changes its tag.
 	Tagged string `json:"tagged"`
 	// Array changes length.
@@ -134,11 +131,8 @@ type Counter struct{}
 // RemoveValue is removed.
 func (c Counter) RemoveValue() int { return 0 }
 
-// RemovePtr is removed.
-func (c *Counter) RemovePtr() {}
-
 // ValueToPtr changes from a value to a pointer receiver.
-func (c Counter) ValueToPtr() {}
+func (c *Counter) ValueToPtr() {}
 
 // PtrToValue changes from a pointer to a value receiver.
 func (c *Counter) PtrToValue() {}
@@ -151,3 +145,6 @@ func (c *Counter) ChangeMethodReturn() int { return 0 }
 
 // MethodVariadic becomes a slice parameter.
 func (c Counter) MethodVariadic(xs ...string) {}
+
+// NewFunc is new.
+func NewFunc() {}

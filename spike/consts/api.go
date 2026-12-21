@@ -5,28 +5,28 @@ package consts
 const Removed = 1
 
 // Value changes its value.
-const Value = 1
+const Value = 2
 
 // Typed changes its type.
-const Typed int = 1
+const Typed string = "1"
 
 // ToVar becomes a variable.
-const ToVar = 1
+var ToVar = 1
 
 // Hidden becomes unexported.
-const Hidden = 1
+const hidden = 1
 
 // StrValue changes its string value.
-const StrValue = "a"
+const StrValue = "b"
 
 // VarRemoved is removed.
 var VarRemoved = 1
 
 // VarType changes its type.
-var VarType int
+var VarType string
 
 // VarToConst becomes a constant.
-var VarToConst = 1
+const VarToConst = 1
 
 // VarValue changes only its initial value.
-var VarValue = 1
+var VarValue = 2

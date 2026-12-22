@@ -41,34 +41,36 @@ func Dict() map[string]interface{} { return nil }
 func Log(v ...interface{}) {}
 
 // GR is a generic function.
-func GR[T any](v T) {}
+func GR[E any](v E) {}
 
 // Box24 is a generic type.
-type Box24[T any] struct {
+type Box24[E any] struct {
 	// V is the value.
-	V T
+	V E
 }
 
 // GC has an inline constraint.
-func GC[T interface{ comparable }](v T) {}
+func GC[T comparable](v T) {}
 
 // Doer24 does things.
 type Doer24 interface {
 	// Do does.
-	Do(int)
+	Do(n int)
 }
 
 // Named24 returns a number.
-func Named24() int { return 0 }
+func Named24() (n int) { return 0 }
 
 // Pair24 has grouped fields.
 type Pair24 struct {
 	// A is the first.
-	A, B int
+	A int
+	// B is the second.
+	B int
 }
 
 // Grid has an array field.
 type Grid struct {
 	// Cells are the cells.
-	Cells [4]int
+	Cells [2 * 2]int
 }

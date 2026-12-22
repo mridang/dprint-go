@@ -2,28 +2,28 @@
 package v23fresh
 
 // MaxV is the maximum.
-const MaxV = 10
+const maxV = 10
 
 // Level is a level.
 type Level int
 
 // TC is a typed constant.
-const TC Level = 1
+const TC int = 1
 
 // Port is the port.
-const Port = 80
+const Port = 8080
 
 // GA is generic.
-func GA[T any](v T) {}
+func GA[T, U any](v T) {}
 
 // GT is a generic type.
-type GT[T any] struct {
+type GT[T, U any] struct {
 	// V is the value.
 	V T
 }
 
 // Num is a number set.
-type Num interface{ int | float64 }
+type Num interface{ int }
 
 // GN takes a number.
 func GN[T Num](v T) {}
@@ -42,14 +42,11 @@ func (Bb) N() {}
 
 // Child embeds Ba.
 type Child struct {
-	Ba
+	Bb
 }
 
-// Moved moves away.
-func Moved() {}
-
 // OldVar is old.
-var OldVar = 1
+var NewVar2 = 1
 
 // OldT is old.
 type OldT struct{}

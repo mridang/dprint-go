@@ -4,18 +4,13 @@ package v22fresh
 // Rm22 has a method.
 type Rm22 struct{}
 
-// Do does.
-func (Rm22) Do() {}
-
 // Keep keeps.
 func (Rm22) Keep() {}
 
 // Flds has fields.
 type Flds struct {
-	// Gone goes away.
-	Gone int
-	// Ren is renamed.
-	Ren int
+	// ren is renamed.
+	ren int
 	// Any is an int.
 	Any int
 }
@@ -24,13 +19,15 @@ type Flds struct {
 type Itf22 interface {
 	// Old is old.
 	Old()
+	// New is new.
+	New()
 }
 
 // Res22 returns a value.
-func Res22() int { return 0 }
+func Res22() {}
 
 // Td is a struct.
-type Td struct{}
+type Td int
 
 // Fv is a function.
 func Fv() {}

@@ -1,4 +1,4 @@
-// Package v21safe holds the v21 non-breaking fixtures.
+// Package v21safe holds the non-breaking fixtures of the v21 round.
 package v21safe
 
 import "fmt"
@@ -83,45 +83,56 @@ type Order struct {
 }
 
 // Unused has a parameter that is not used.
-func Unused(a int, b int) {}
+func Unused(a int, _ int) {}
 
 // Res2 has named results.
-func Res2() (n int, err error) { return }
+func Res2() (int, error) { return 0, nil }
 
 // Svc is a service.
 type Svc interface {
 	// Do does.
-	Do(a int)
+	Do(b int)
 }
 
 // A1 and B1 are variables.
-var A1, B1 = 1, 2
+var A1, B1 = 3, 4
 
 // Send sends on a channel.
-func Send(c chan int) {}
+func Send(c <-chan int) {}
 
 // Recv returns a receive-only channel.
-func Recv() <-chan int { return nil }
+func Recv() chan int { return nil }
 
 // Id returns its argument.
-func Id(v any) any { return v }
+func Id[T any](v T) T { return v }
 
 // Base2 is an alias.
 type Base2 = int
 
 // Chain is an alias.
-type Chain = int
+type Chain = Base2
 
 // Cmp is comparable.
 type Cmp struct {
 	// A is a.
 	A int
+	hid string
 }
 
 // Body has a body.
-func Body() int { return 1 }
+func Body() int { return body2() }
 
-// Limit has a doc.
+func body2() int { return 1 }
+
+// Limit has a longer doc now.
 const Limit = 3
+
+// NewAlias is new.
+type NewAlias = Target
+
+// Ordered2 is new.
+type Ordered2 interface {
+	~int | ~string
+}
 
 // END

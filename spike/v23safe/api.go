@@ -93,22 +93,22 @@ const Six = 6
 const Four = 4
 
 // Greeting greets.
-const Greeting = "hello"
+const Greeting = "hel" + "lo"
 
 // GP is generic.
-func GP[T any](v T) {}
+func GP[E any](v E) {}
 
 // GS is a generic struct.
-type GS[T any] struct {
+type GS[E any] struct {
 	// V is the value.
-	V T
+	V E
 }
 
 // Either is a union.
 type Either interface{ int | string }
 
 // GU takes a union.
-func GU[T int | string](v T) {}
+func GU[T Either](v T) {}
 
 // Base is a base.
 type Base struct{}
@@ -119,40 +119,46 @@ type Extra struct{}
 // Child embeds Base.
 type Child struct {
 	Base
+	Extra
 }
 
 // Helper has a private method.
 type Helper struct{}
 
-func (Helper) helper() {}
+// Help helps.
+func (Helper) Help() {}
 
 // Rd reads.
 type Rd interface {
-	Read(p []byte) (int, error)
+	io.Reader
 }
 
-// V1 is one.
-var V1 = 1
-
-// V2 is two.
-var V2 = 2
+var (
+	// V1 is one.
+	V1 = 1
+	// V2 is two.
+	V2 = 2
+)
 
 // Callback is a function type.
 type Callback func(int)
 
 // Cb takes a function.
-func Cb(f func(int)) {}
+func Cb(f Callback) {}
 
 // Blank ignores its argument.
-func Blank(_ int) {}
+func Blank(n int) {}
 
 // Res has named results.
-func Res() (n int, err error) { return 0, nil }
+func Res() (int, error) { return 0, nil }
 
 // Str has no String method.
 type Str struct{}
 
 var _ = fmt.Sprint
 var _ io.Reader
+
+// String describes it.
+func (Str) String() string { return "" }
 
 // END

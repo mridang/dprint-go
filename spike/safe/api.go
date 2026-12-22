@@ -2,6 +2,7 @@
 package safe
 
 import (
+	"github.com/mridang/dprint-go/spike/safe/moved"
 	"io"
 	"os"
 )
@@ -57,7 +58,7 @@ func (b Box) M() int { return b.A }
 // P has a pointer receiver.
 func (b *Box) P() {}
 
-// Doer has two methods.
+// Doer has two methods and nothing else.
 type Doer interface {
 	// Do does.
 	Do()
@@ -88,17 +89,17 @@ const (
 var Limit = 10
 
 // Handler is a func variable.
-var Handler = func() int { return 1 }
+var Handler = func() int { return 2 }
 
 // Typed has an implicit type.
-var Typed = 1
+var Typed int = 1
 
-func helper() {}
+func helperRenamed() {}
 
-type secret struct{}
+type secretRenamed struct{}
 
 // Cb is a func type.
-type Cb func(a int)
+type Cb func(b int)
 
 // Stack is a generic type.
 type Stack[T any] struct {
@@ -108,19 +109,23 @@ type Stack[T any] struct {
 // Push pushes.
 func (s *Stack[T]) Push(v T) { s.items = append(s.items, v) }
 
-// First is first.
-func First() {}
-
-// Second is second.
-func Second() {}
+// Pop pops.
+func (s *Stack[T]) Pop() (v T) { return }
 
 // Third is third.
 func Third() {}
 
-// Mover is moved later.
-type Mover struct{}
+// Second is second.
+func Second() {}
 
-func unexportedToExported() {}
+// First is first.
+func First() {}
+
+// Mover is moved.
+type Mover = moved.Mover
+
+// UnexportedToExported is now exported.
+func UnexportedToExported() {}
 
 // Counter has a tag-less struct.
 type Counter struct {
@@ -129,6 +134,43 @@ type Counter struct {
 }
 
 // Inc increments.
-func (c *Counter) Inc() { c.N++ }
+func (c *Counter) Inc() { c.N += 1 }
+
+// Added is new.
+func Added() {}
+
+// Added is a new method.
+func (b Box) Added() {}
+
+// NewStruct is new.
+type NewStruct struct{}
+
+// NewIface is new.
+type NewIface interface {
+	// Run runs.
+	Run()
+}
+
+// NewVar is new.
+var NewVar = 5
+
+// NewGeneric is new.
+func NewGeneric[T any](v T) T { return v }
+
+func init() {}
+
+// NewGen is new.
+type NewGen[T any] struct{ V T }
+
+// Level is new.
+type Level uint8
+
+// The levels.
+const (
+	// Low is low.
+	Low Level = 1
+	// High is high.
+	High Level = 2
+)
 
 // END

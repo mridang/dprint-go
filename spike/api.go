@@ -16,9 +16,6 @@ type Reader interface {
 	Read() string
 }
 
-// RemoveFunc is removed.
-func RemoveFunc() {}
-
 // ChangeParamType changes the type of its parameter.
 func ChangeParamType(a string) {}
 
@@ -69,21 +66,10 @@ func WillHide() {}
 
 func willExpose() {}
 
-// RemovedStruct is removed.
-type RemovedStruct struct{}
-
-// RemovedIface is removed.
-type RemovedIface interface {
-	// A is a method.
-	A()
-}
-
 // IfaceRemoveMethod loses a method.
 type IfaceRemoveMethod interface {
 	// Keep stays.
 	Keep()
-	// Drop is removed.
-	Drop()
 }
 
 // IfaceAddMethod gains a method.
@@ -99,8 +85,6 @@ type IfaceEmbedChanged interface {
 
 // Account has fields that change.
 type Account struct {
-	// Removed is removed.
-	Removed string
 	// Typed changes type.
 	Typed int
 	// Tagged changes its tag.
@@ -116,9 +100,7 @@ type Account struct {
 }
 
 // EmbRemoved loses its embedded type.
-type EmbRemoved struct {
-	Base
-}
+type EmbRemoved struct{}
 
 // EmbChanged changes its embedded type.
 type EmbChanged struct {
@@ -130,12 +112,6 @@ type EmbAdded struct{}
 
 // Counter has methods that change.
 type Counter struct{}
-
-// RemoveValue is removed.
-func (c Counter) RemoveValue() int { return 0 }
-
-// RemovePtr is removed.
-func (c *Counter) RemovePtr() {}
 
 // ValueToPtr changes from a value to a pointer receiver.
 func (c Counter) ValueToPtr() {}

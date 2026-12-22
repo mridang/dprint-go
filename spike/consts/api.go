@@ -1,9 +1,6 @@
 // Package consts is a fixture for constants and variables.
 package consts
 
-// Removed is removed.
-const Removed = 1
-
 // Value changes its value.
 const Value = 1
 
@@ -18,9 +15,6 @@ const Hidden = 1
 
 // StrValue changes its string value.
 const StrValue = "a"
-
-// VarRemoved is removed.
-var VarRemoved = 1
 
 // VarType changes its type.
 var VarType int

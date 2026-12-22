@@ -20,52 +20,52 @@ type Reader interface {
 func RemoveFunc() {}
 
 // ChangeParamType changes the type of its parameter.
-func ChangeParamType(a string) {}
+func ChangeParamType(a int) {}
 
 // AddParam gains a required parameter.
-func AddParam(a int) {}
+func AddParam(a int, b int) {}
 
 // RemoveParam loses a parameter.
-func RemoveParam(a, b int) {}
+func RemoveParam(a int) {}
 
 // ReorderParams swaps its parameters.
-func ReorderParams(a int, b string) {}
+func ReorderParams(b string, a int) {}
 
 // ChangeReturn changes its return type.
-func ChangeReturn(a int) int { return a }
+func ChangeReturn(a int) string { return "" }
 
 // AddReturn gains a second result.
-func AddReturn() int { return 0 }
+func AddReturn() (int, error) { return 0, nil }
 
 // DropError loses its error result.
-func DropError() (int, error) { return 0, nil }
+func DropError() int { return 0 }
 
 // Variadic becomes a slice parameter.
-func Variadic(xs ...int) {}
+func Variadic(xs []int) {}
 
 // NonVariadic becomes variadic.
-func NonVariadic(xs []int) {}
+func NonVariadic(xs ...int) {}
 
-// RenameMe is renamed.
-func RenameMe() {}
+// RenamedFunc is renamed.
+func RenamedFunc() {}
 
 // ParamName only renames its parameter.
 func ParamName(a int) {}
 
 // PtrParam changes from a pointer to a value parameter.
-func PtrParam(p *int) {}
+func PtrParam(p int) {}
 
 // ChanParam narrows the channel direction.
-func ChanParam(c chan int) {}
+func ChanParam(c <-chan int) {}
 
 // ReturnConcrete returns an interface instead of a concrete type.
-func ReturnConcrete() *Impl { return nil }
+func ReturnConcrete() Reader { return nil }
 
 // FuncToVar becomes a variable.
-func FuncToVar() {}
+var FuncToVar = func() {}
 
 // WillHide becomes unexported.
-func WillHide() {}
+func willHide() {}
 
 func willExpose() {}
 

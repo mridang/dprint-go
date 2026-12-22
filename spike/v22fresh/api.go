@@ -33,10 +33,10 @@ func Res22() int { return 0 }
 type Td struct{}
 
 // Fv is a function.
-func Fv() {}
+var Fv = func() {}
 
 // Vc is a variable.
-var Vc = 1
+const Vc = 1
 
 // Base3 is a base.
 type Base3 struct{}
@@ -46,20 +46,19 @@ func (Base3) Hi() {}
 
 // Wrap2 embeds Base3.
 type Wrap2 struct {
-	Base3
 }
 
 // G2 is generic.
-func G2[T any](v T) {}
+func G2(v any) {}
 
 // Cmp is generic over any.
-func Cmp[T any](v T) {}
+func Cmp[T comparable](v T) {}
 
 // Req takes one parameter.
-func Req(a int) {}
+func Req(a, b int) {}
 
 // Rename22 will be renamed.
-func Rename22() {}
+func Renamed22() {}
 
 // Keeper has a stable method.
 type Keeper struct{}

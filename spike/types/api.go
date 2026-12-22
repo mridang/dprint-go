@@ -25,5 +25,8 @@ type StructToInterface struct{}
 // FuncType changes its signature.
 type FuncType func(a int) int
 
-// DefinedWidened gains nothing.
+// DefinedWidened has a changed doc comment.
 type DefinedWidened int
+
+// NewAlias is new.
+type NewAlias = int

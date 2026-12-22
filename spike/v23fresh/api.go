@@ -52,46 +52,46 @@ func Moved() {}
 var OldVar = 1
 
 // OldT is old.
-type OldT struct{}
+type NewT struct{}
 
 // Re reorders.
-func Re(a int, b string) {}
+func Re(b string, a int) {}
 
 const (
-	// CA is zero.
-	CA = iota
 	// CB is one.
-	CB
+	CB = iota
+	// CA is zero.
+	CA
 )
 
 // Option configures.
 type Option func()
 
 // New makes things.
-func New(opts ...Option) {}
+func New() {}
 
 // Itf has a method.
 type Itf interface {
 	// Do does it.
-	Do(v int)
+	Do(v string)
 }
 
 // Rec has a map.
 type Rec struct {
 	// M maps.
-	M map[string]int
+	M map[int]int
 }
 
 // Fres has a function field.
 type Fres struct {
 	// F is a callback.
-	F func() int
+	F func() string
 }
 
 // Config configures.
 type Config struct{}
 
 // Cfg is the config pointer.
-var Cfg *Config
+var Cfg Config
 
 // END

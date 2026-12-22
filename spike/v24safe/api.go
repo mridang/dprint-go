@@ -2,16 +2,16 @@
 package v24safe
 
 // Half is a float constant.
-const Half = 0.5
+const Half = 1.0 / 2
 
 // Mask is a hexadecimal constant.
-const Mask = 0xFF
+const Mask = 255
 
 // Raw is an interpreted string constant.
-const Raw = "x"
+const Raw = `x`
 
 // Neg is a negative constant.
-const Neg = -1
+const Neg = 0 - 1
 
 // Reader24 reads.
 type Reader24 interface {
@@ -27,18 +27,18 @@ type Writer24 interface {
 
 // Both24 embeds two interfaces.
 type Both24 interface {
-	Reader24
 	Writer24
+	Reader24
 }
 
 // Many takes a slice of values.
-func Many(v []interface{}) {}
+func Many(v []any) {}
 
 // Dict returns a map.
-func Dict() map[string]interface{} { return nil }
+func Dict() map[string]any { return nil }
 
 // Log takes any number of values.
-func Log(v ...interface{}) {}
+func Log(v ...any) {}
 
 // GR is a generic function.
 func GR[T any](v T) {}

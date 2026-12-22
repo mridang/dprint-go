@@ -2,14 +2,13 @@
 package fresh
 
 import (
-	"fmt"
 	"io"
 )
 
 // Sizer has a method that changes.
 type Sizer interface {
 	// Size returns the size.
-	Size() int
+	Size() int64
 }
 
 // Combo embeds Sizer.
@@ -20,67 +19,58 @@ type Combo interface {
 // Inner has a method that is removed.
 type Inner struct{}
 
-// Do does.
-func (Inner) Do() {}
-
 // Outer embeds Inner.
 type Outer struct {
 	Inner
 }
 
 // Set has a constraint that is tightened.
-type Set[T comparable] struct{}
+type Set[T ~int | ~string] struct{}
 
 // Gen is generic.
 type Gen[T any] struct{}
 
 // Get returns the value.
-func (Gen[T]) Get() T { var z T; return z }
-
-// Extra is removed.
-func (Gen[T]) Extra() {}
+func (Gen[T]) Get() *T { return nil }
 
 // The letters, one of which is removed.
 const (
 	// LA is zero.
 	LA = iota
-	// LB is one.
-	LB
 	// LC is two.
 	LC
 )
 
 // Var takes ints.
-func Var(a ...int) {}
+func Var(a ...string) {}
 
 // Two returns two values.
-func Two() (int, error) { return 0, nil }
+func Two() (string, error) { return "", nil }
 
 // Rec has a slice.
 type Rec struct {
 	// Items are the items.
-	Items []int
+	Items map[string]int
 }
 
 // Ch takes a channel.
-func Ch(c chan int) {}
+func Ch(c chan string) {}
 
 // Pick returns a stringer.
-func Pick() fmt.Stringer { return nil }
+func Pick() error { return nil }
 
 // RW embeds a reader.
 type RW interface {
-	io.Reader
+	io.ReadWriter
 }
 
 // Meth has an exported method that becomes unexported.
 type Meth struct{}
 
-// Public is public.
-func (Meth) Public() {}
+func (Meth) public() {}
 
 // V is a variable.
-var V int
+var V int64
 
 // Arr has an array.
 type Arr struct {

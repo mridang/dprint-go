@@ -5,25 +5,25 @@ package types
 type AliasRemoved = int
 
 // AliasTarget changes its target.
-type AliasTarget = int
+type AliasTarget = string
 
 // AliasToDefined becomes a defined type.
-type AliasToDefined = int
+type AliasToDefined int
 
 // DefinedRemoved is removed.
 type DefinedRemoved int
 
 // DefinedUnderlying changes its underlying type.
-type DefinedUnderlying int
+type DefinedUnderlying string
 
 // DefinedToAlias becomes an alias.
-type DefinedToAlias int
+type DefinedToAlias = int
 
 // StructToInterface changes from a struct to an interface.
-type StructToInterface struct{}
+type StructToInterface interface{}
 
 // FuncType changes its signature.
-type FuncType func(a int) int
+type FuncType func(a string) int
 
 // DefinedWidened gains nothing.
 type DefinedWidened int

@@ -1,4 +1,4 @@
-// Package v23safe holds the v23 non-breaking fixtures.
+// Package v23safe documents the non-breaking fixtures of the v23 round.
 package v23safe
 
 import (
@@ -11,45 +11,48 @@ type Sealed interface {
 	sealed()
 	// A does a.
 	A()
+	// B does b.
+	B()
 }
 
 // Rec has two fields.
 type Rec struct {
-	// A is first.
-	A int
 	// B is second.
 	B string
+	// A is first.
+	A int
 }
 
 const (
-	// X1 is one.
-	X1 = 1
 	// X2 is two.
 	X2 = 2
+	// X1 is one.
+	X1 = 1
 )
 
 // Tagged has a tag.
 type Tagged struct {
 	// A is tagged.
-	A int `json:"a"`
+	A int `json:"a,omitempty"`
 }
 
 // Named is a named interface.
 type Named interface{ M() }
 
 // Lit takes an interface literal.
-func Lit(v interface{ M() }) {}
+func Lit(v Named) {}
 
 // Ints is a named slice.
 type Ints []int
 
 // Sl takes a slice.
-func Sl(v []int) {}
+func Sl(v Ints) {}
 
 // Emb embeds nothing yet.
 type Emb struct {
 	// A is a field.
 	A int
+	embedded
 }
 
 type embedded struct {
@@ -63,6 +66,9 @@ type Inner struct{}
 // M1 is the first method.
 func (Inner) M1() {}
 
+// M2 is the second method.
+func (Inner) M2() {}
+
 // Outer embeds Inner.
 type Outer struct {
 	Inner
@@ -74,7 +80,7 @@ const Three = 3
 // Arr holds an array.
 type Arr struct {
 	// Pts has three points.
-	Pts [3]int
+	Pts [Three]int
 }
 
 // List is a generic list.
@@ -84,13 +90,13 @@ type List[T any] []T
 type IntList = List[int]
 
 // Sum sums a list.
-func Sum(l List[int]) int { return 0 }
+func Sum(l IntList) int { return 0 }
 
 // Six is six.
-const Six = 6
+const Six = 2 * 3
 
 // Four is four.
-const Four = 4
+const Four = 1 << 2
 
 // Greeting greets.
 const Greeting = "hello"

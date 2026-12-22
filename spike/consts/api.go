@@ -30,3 +30,9 @@ var VarToConst = 1
 
 // VarValue changes only its initial value.
 var VarValue = 1
+
+// NewConst is new.
+const NewConst = 3
+
+// NewVar is new.
+var NewVar = 3

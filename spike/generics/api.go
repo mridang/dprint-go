@@ -16,13 +16,13 @@ func AddTypeParam[T any](a T) {}
 func Tighten[T any](a T) {}
 
 // Loosen requires a looser constraint.
-func Loosen[T comparable](a T) {}
+func Loosen[T any](a T) {}
 
 // Narrow drops a type from the type set.
 func Narrow[T ~int | ~string](a T) {}
 
 // Widen adds a type to the type set.
-func Widen[T ~int](a T) {}
+func Widen[T ~int | ~string](a T) {}
 
 // Removed is removed.
 func Removed[T any]() {}
@@ -38,3 +38,6 @@ func (b Box[T]) Get() T { return b.V }
 
 // Pair gains a type parameter.
 type Pair[K comparable] struct{}
+
+// NewGeneric is new.
+func NewGeneric[T any](a T) {}

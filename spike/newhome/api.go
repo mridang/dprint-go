@@ -3,3 +3,6 @@ package newhome
 
 // Anchor keeps the package alive.
 type Anchor struct{}
+
+// MovedAliased moved here.
+type MovedAliased struct{}

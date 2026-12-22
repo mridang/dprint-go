@@ -5,7 +5,7 @@ package consts
 const Removed = 1
 
 // Value changes its value.
-const Value = 1
+const Value = 2
 
 // Typed changes its type.
 const Typed int = 1

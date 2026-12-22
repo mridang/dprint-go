@@ -61,27 +61,28 @@ type Pt struct {
 }
 
 // Get gets a value.
-func Get() int { return 0 }
+func Get() (int, error) { return 0, nil }
 
 // Box2 has one type parameter.
-type Box2[T any] struct{ V T }
+type Box2[T, U any] struct{ V T }
 
 // St2 is a struct.
-type St2 struct{}
+type St2 interface{}
 
 // Mp has a map field.
 type Mp struct {
 	// M is a map.
-	M map[string]int
+	M map[int]int
 }
 
 // Vr is variadic.
-func Vr(a ...int) {}
+func Vr(a []int) {}
 
 // Ic reads.
 type Ic interface {
 	// Read reads.
 	Read()
+	Closer
 }
 
 // Closer closes.
@@ -92,19 +93,17 @@ type Closer interface {
 
 // Num is a type set.
 type Num interface {
-	~int | ~string
+	int | string
 }
 
-// Removed is a variable.
-var Removed = 1
-
 // G is generic.
-func G[T any](v T) {}
+func G[T, U any](v T) {}
 
 // Open is open.
 type Open interface {
 	// Do does.
 	Do()
+	sealed()
 }
 
 // END

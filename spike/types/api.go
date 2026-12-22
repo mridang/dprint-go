@@ -5,7 +5,7 @@ package types
 type AliasRemoved = int
 
 // AliasTarget changes its target.
-type AliasTarget = int
+type AliasTarget = string
 
 // AliasToDefined becomes a defined type.
 type AliasToDefined = int

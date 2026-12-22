@@ -1,6 +1,8 @@
 // Package spike is a fixture that exercises breaking change detection.
 package spike
 
+import "fmt"
+
 // Base is a type that other types embed.
 type Base struct{}
 
@@ -90,11 +92,13 @@ type IfaceRemoveMethod interface {
 type IfaceAddMethod interface {
 	// Keep stays.
 	Keep()
+	// Added is new.
+	Added()
 }
 
 // IfaceEmbedChanged changes the interface that it embeds.
 type IfaceEmbedChanged interface {
-	Reader
+	fmt.Stringer
 }
 
 // Account has fields that change.
@@ -102,15 +106,15 @@ type Account struct {
 	// Removed is removed.
 	Removed string
 	// Typed changes type.
-	Typed int
+	Typed string
 	// Tagged changes its tag.
-	Tagged string `json:"tagged"`
+	Tagged string `json:"renamed"`
 	// Array changes length.
-	Array [4]int
+	Array [8]int
 	// Mapped changes its key type.
-	Mapped map[string]int
+	Mapped map[int]int
 	// Hidden becomes unexported.
-	Hidden int
+	hidden int
 	// Keep stays.
 	Keep string
 }
@@ -122,11 +126,13 @@ type EmbRemoved struct {
 
 // EmbChanged changes its embedded type.
 type EmbChanged struct {
-	Base
+	Other
 }
 
 // EmbAdded gains an embedded type.
-type EmbAdded struct{}
+type EmbAdded struct {
+	Base
+}
 
 // Counter has methods that change.
 type Counter struct{}
@@ -138,16 +144,16 @@ func (c Counter) RemoveValue() int { return 0 }
 func (c *Counter) RemovePtr() {}
 
 // ValueToPtr changes from a value to a pointer receiver.
-func (c Counter) ValueToPtr() {}
+func (c *Counter) ValueToPtr() {}
 
 // PtrToValue changes from a pointer to a value receiver.
-func (c *Counter) PtrToValue() {}
+func (c Counter) PtrToValue() {}
 
 // ChangeMethodParam changes its parameter type.
-func (c Counter) ChangeMethodParam(a int) {}
+func (c Counter) ChangeMethodParam(a string) {}
 
 // ChangeMethodReturn changes its return type.
-func (c *Counter) ChangeMethodReturn() int { return 0 }
+func (c *Counter) ChangeMethodReturn() string { return "" }
 
 // MethodVariadic becomes a slice parameter.
-func (c Counter) MethodVariadic(xs ...string) {}
+func (c Counter) MethodVariadic(xs []string) {}

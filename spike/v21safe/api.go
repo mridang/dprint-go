@@ -6,21 +6,27 @@ import "fmt"
 // Tagged has struct tags.
 type Tagged struct {
 	// A has one tag.
-	A int `json:"a"`
+	A int `json:"a" xml:"a"`
 	// B has two tags.
-	B int `json:"b" xml:"b"`
+	B int `xml:"b" json:"b"`
 }
 
 // Six is an expression constant.
-const Six = 2 * 3
+const Six = 6
 
 // Target is an alias target.
 type Target struct{}
+
+// Extra is new.
+func (Target) Extra() {}
 
 // Al is an alias of Target.
 type Al = Target
 
 type embedded struct{}
+
+// Prom is promoted.
+func (embedded) Prom() {}
 
 // Holder embeds an unexported type.
 type Holder struct {
@@ -30,26 +36,26 @@ type Holder struct {
 // Stringish needs two methods.
 type Stringish interface {
 	fmt.Stringer
-	Len() int
 }
 
 // Map maps a value.
-func Map[T, U any](v T, f func(T) U) U { return f(v) }
+func Map[A, B any](v A, f func(A) B) B { return f(v) }
 
 // Ring is a generic ring.
 type Ring[T any] struct{ V T }
 
 // Get gets the value.
-func (r Ring[T]) Get() T { return r.V }
+func (r Ring[E]) Get() E { return r.V }
 
-// Alone is a lone variable.
-var Alone = 1
+var (
+	// Alone is a lone variable.
+	Alone = 1
+)
 
-// SoloConst is a lone constant.
-const SoloConst = 1
-
-// Movable moves to another file.
-func Movable() {}
+const (
+	// SoloConst is a lone constant.
+	SoloConst = 1
+)
 
 // Reader reads.
 type Reader interface{ Read() }
@@ -62,24 +68,24 @@ type Closer interface{ Close() }
 
 // RW embeds interfaces.
 type RW interface {
-	Reader
-	Writer
+	// Read reads.
+	Read()
+	// Write writes.
+	Write()
 }
 
 // Expanded lists its methods.
 type Expanded interface {
-	// Read reads.
-	Read()
-	// Close closes.
-	Close()
+	Reader
+	Closer
 }
 
 // Order has two fields.
 type Order struct {
-	// X is x.
-	X int
 	// Y is y.
 	Y int
+	// X is x.
+	X int
 }
 
 // Unused has a parameter that is not used.

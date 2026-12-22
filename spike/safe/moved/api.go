@@ -3,3 +3,6 @@ package moved
 
 // Other is already here.
 type Other struct{}
+
+// Mover moved here.
+type Mover struct{}

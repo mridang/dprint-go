@@ -7,22 +7,24 @@ import (
 )
 
 // Plain returns a value.
-func Plain(a int) int { return a + 1 }
+func Plain(a int) int { return a + 2 }
 
-// Doc is documented.
+// Doc is documented in a clearer way, with more words.
 func Doc() {}
 
 // Rn takes a parameter that is renamed.
-func Rn(old int) int { return old }
+func Rn(renamed int) int { return renamed }
 
 // Named returns named results.
-func Named() (n int, err error) { return }
+func Named() (count int, failure error) { return }
 
-// Dep is not deprecated yet.
+// Dep is old.
+//
+// Deprecated: use Plain.
 func Dep() {}
 
 // Opt takes no options.
-func Opt(a int) {}
+func Opt(a int, more ...int) {}
 
 // Sink takes a writer.
 func Sink(w io.Writer) {}
@@ -31,38 +33,40 @@ func Sink(w io.Writer) {}
 func Stdin() *os.File { return os.Stdin }
 
 // Take takes a file.
-func Take(f *os.File) {}
+func Take(f io.Reader) {}
 
 // Loose has a constraint.
-func Loose[T comparable](a T) {}
+func Loose[T any](a T) {}
 
 // Wide has a type set.
-func Wide[T ~int](a T) {}
+func Wide[T ~int | ~int64](a T) {}
 
 // Nums is a constraint.
 type Nums interface {
-	~int
+	~int | ~int64
 }
 
-// Box is a struct.
+// Box is a struct that holds a value.
 type Box struct {
-	// A is a field.
+	// A is the main field.
 	A      int
-	hidden int
+	hidden string
+	// B is a new field.
+	B int
 }
 
 // M has a value receiver.
-func (b Box) M() int { return b.A }
+func (x Box) M() int { return x.A }
 
 // P has a pointer receiver.
-func (b *Box) P() {}
+func (b Box) P() {}
 
 // Doer has two methods.
 type Doer interface {
-	// Do does.
-	Do()
 	// Undo undoes.
 	Undo()
+	// Do does.
+	Do()
 }
 
 // Consts is a block.
@@ -71,6 +75,8 @@ const (
 	One = 1
 	// Two is two.
 	Two = 2
+	// Three is three.
+	Three = 3
 )
 
 // Color is an enum.
@@ -82,10 +88,12 @@ const (
 	Red Color = iota
 	// Green is green.
 	Green
+	// Blue is blue.
+	Blue
 )
 
 // Limit is a variable.
-var Limit = 10
+var Limit = 20
 
 // Handler is a func variable.
 var Handler = func() int { return 1 }

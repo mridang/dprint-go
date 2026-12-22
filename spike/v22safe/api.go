@@ -1,46 +1,39 @@
 // Package v22safe holds the v22 non-breaking fixtures.
 package v22safe
 
-import "fmt"
+import f "fmt"
 
 // IntAlias is an alias of int.
 type IntAlias = int
 
 // Anyp takes an empty interface.
-func Anyp(v interface{}) {}
+func Anyp(v any) {}
 
 // Bytep takes bytes.
-func Bytep(b []byte) {}
+func Bytep(b []uint8) {}
 
 // Runer returns a rune.
-func Runer() rune { return 0 }
+func Runer() int32 { return 0 }
 
 // Holder22 holds an int.
 type Holder22 struct {
 	// F is an int.
-	F int
+	F IntAlias
 }
 
 // Stringp takes a stringer.
-func Stringp(s fmt.Stringer) {}
+func Stringp(s f.Stringer) {}
 
 // Opaque22 has a hidden field.
 type Opaque22 struct {
 	// Pub is public.
 	Pub int
-	hid int
+	hid2 int
 }
 
-// MovedType moves to another file.
-type MovedType struct{}
-
-// Hello says hello.
-func (MovedType) Hello() {}
-
-// Nodoc has no doc yet.
+// Nodoc now has a proper doc.
 func Nodoc() {}
 
-// Doced has a doc.
 func Doced() {}
 
 // Handler22 is a func type.

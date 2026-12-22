@@ -44,24 +44,33 @@ func Nodoc() {}
 func Doced() {}
 
 // Handler22 is a func type.
-type Handler22 func(req int)
+type Handler22 func(r int)
 
 // Reader22 reads.
 type Reader22 interface{ Read() }
 
 // Var22 is a variable.
-var Var22 = 1
+var Var22 = compute22()
+
+func compute22() int { return 2 }
 
 // Spin spins.
+//
+//go:noinline
 func Spin() {}
 
 // Grp has grouped parameters.
-func Grp(a, b int) {}
+func Grp(a int, b int) {}
 
 // Multi has a one-line signature.
-func Multi(first int, second string, third bool) {}
+func Multi(
+	first int,
+	second string,
+	third bool,
+) {
+}
 
-const priv22 = 1
+const priv22 = 2
 
 // UsesPriv uses a private constant.
 func UsesPriv() int { return priv22 }
@@ -71,5 +80,14 @@ type Counter22 struct{ n int }
 
 // Inc increments.
 func (c *Counter22) Inc() { c.n++ }
+
+// NewIface22 is new.
+type NewIface22 interface {
+	Reader22
+	Close()
+}
+
+// Reset resets.
+func (c *Counter22) Reset() { c.n = 0 }
 
 // END

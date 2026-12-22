@@ -85,30 +85,25 @@ var V int
 // Arr has an array.
 type Arr struct {
 	// Pts are the points.
-	Pts [3]int
+	Pts [4]int
 }
 
 // Ints takes a slice.
-func Ints(a []int) {}
+func Ints(a []int64) {}
 
 // ID is a string.
-type ID string
-
-// Deprecated: Old is going away.
-func Old() {}
+type ID int
 
 // St is generic with a value receiver.
 type St[T any] struct{}
 
 // Val has a value receiver.
-func (s St[T]) Val() {}
+func (s *St[T]) Val() {}
 
 // The removable pair.
 const (
 	// KeepConst stays.
 	KeepConst = 1
-	// DropConst goes.
-	DropConst = 2
 )
 
 // Base has a method.
@@ -119,17 +114,17 @@ func (Base) Hello() {}
 
 // Wrapper embeds Base.
 type Wrapper struct {
-	Base
+	Base Base
 }
 
 // Pair has two type parameters.
-type Pair[K comparable, V any] struct{}
+type Pair[V any, K comparable] struct{}
 
 // Mutable is an array variable.
-var Mutable = [2]int{}
+var Mutable = [3]int{}
 
 // Res returns an int.
-func Res() int { return 0 }
+func Res() MyInt { return 0 }
 
 // MyInt is a defined type.
 type MyInt int
@@ -138,14 +133,12 @@ type MyInt int
 type Gen2[T any] struct{}
 
 // IntSet is an alias to an instance.
-type IntSet = Gen2[int]
+type IntSet = Gen2[string]
 
 // Promoted has a field that is removed.
 type Promoted struct {
 	// Name is the name.
 	Name string
-	// Gone is removed.
-	Gone int
 }
 
 // Holder embeds a struct whose field is removed.
@@ -154,7 +147,7 @@ type Holder struct {
 }
 
 // Opt is a function type.
-type Opt func(*Holder)
+type Opt func(*Holder) error
 
 // WithName builds an option.
-func WithName(s string) Opt { return nil }
+func WithName(s ...string) Opt { return nil }

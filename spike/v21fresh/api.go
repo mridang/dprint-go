@@ -4,10 +4,10 @@ package v21fresh
 import "fmt"
 
 // K is a typed constant.
-const K int = 5
+const K = 5
 
-// Gone is exported.
-type Gone struct{}
+// gone is unexported.
+type gone struct{}
 
 // Bt has a method.
 type Bt struct{}
@@ -16,48 +16,52 @@ type Bt struct{}
 func (Bt) M() {}
 
 // A aliases Bt.
-type A = Bt
+type A Bt
 
 // S has a constrained type parameter.
-type S[T fmt.Stringer] struct{ V T }
+type S[T interface {
+	fmt.Stringer
+	Len() int
+}] struct{ V T }
 
 // Chd has a channel field.
 type Chd struct {
 	// Ch is a channel.
-	Ch chan int
+	Ch <-chan int
 }
 
 // Hk has a func field.
 type Hk struct {
 	// Hook is called.
-	Hook func(int)
+	Hook func(int, int)
 }
 
 // Buf has an array field.
 type Buf struct {
 	// B is an array.
-	B [4]byte
+	B []byte
 }
 
 // Op is comparable.
 type Op struct {
 	// A is a.
 	A int
+	hid map[string]int
 }
 
 // Max is a constant.
-const Max = 10
+const Max = 20
 
 // Sv is a service.
 type Sv interface {
 	// Do does.
-	Do(a int)
+	Do(a string)
 }
 
 // Pt has a pointer field.
 type Pt struct {
 	// P is a pointer.
-	P *int
+	P int
 }
 
 // Get gets a value.

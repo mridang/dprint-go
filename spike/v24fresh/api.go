@@ -6,17 +6,17 @@ import "io"
 // Index has a map field.
 type Index struct {
 	// ByName maps names.
-	ByName map[string]int
+	ByName map[int]int
 }
 
 // Dur24 is a defined type.
-type Dur24 int
+type Dur24 string
 
 // Al24 is an alias.
-type Al24 = int
+type Al24 = string
 
 // Swap takes two values.
-func Swap(a int, b string) {}
+func Swap(b string, a int) {}
 
 // Impl24 is an implementation.
 type Impl24 struct{}
@@ -31,11 +31,11 @@ type Iface24 interface {
 func (*Impl24) M() {}
 
 // Mk24 returns the implementation.
-func Mk24() *Impl24 { return nil }
+func Mk24() Iface24 { return nil }
 
 // Source24 is an interface that embeds a reader.
 type Source24 interface {
-	io.Reader
+	io.Writer
 }
 
 // Base24 is a base.
@@ -46,20 +46,20 @@ type Base24 struct {
 
 // Wrap24 embeds a pointer.
 type Wrap24 struct {
-	*Base24
+	Base24
 }
 
 // Fn24 is a function type.
-type Fn24 func(int)
+type Fn24 func(int, int)
 
 // Step24 is an interface with a method.
 type Step24 interface {
 	// Do does.
-	Do(int)
+	Do(string)
 }
 
 // Feed has a channel field.
 type Feed struct {
 	// Ch is the channel.
-	Ch chan int
+	Ch <-chan int
 }
